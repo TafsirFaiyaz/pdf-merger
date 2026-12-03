@@ -1,0 +1,64 @@
+{
+  "name": "pdf-merger",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local-first web app that merges PDF and Word documents in the order you choose.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Tafsir Ahmed Faiyaz",
+  "homepage": "https://github.com/TafsirFaiyaz/pdf-merger#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TafsirFaiyaz/pdf-merger.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TafsirFaiyaz/pdf-merger/issues"
+  },
+  "keywords": [
+    "pdf",
+    "merge",
+    "docx",
+    "pdf-lib",
+    "express",
+    "react",
+    "local-first"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c magenta,cyan \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "lucide-react": "^1.87.0",
+    "mammoth": "^1.13.0",
+    "multer": "^2.5.0",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanitize-html": "^2.18.2"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/space-grotesk": "^5.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/supertest": "^7.2.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "supertest": "^7.3.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

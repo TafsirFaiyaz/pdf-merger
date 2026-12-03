@@ -26,6 +26,7 @@ import { SuccessDialog } from './components/SuccessDialog';
 import { Toasts } from './components/Toasts';
 import { useTheme } from './hooks/useTheme';
 import {
+  createKey,
   defaultOutputName,
   downloadBlob,
   formatDurationWords,
@@ -254,7 +255,7 @@ export function App() {
       }
 
       const newItems: QueueItem[] = accepted.map((file) => ({
-        key: crypto.randomUUID(),
+        key: createKey(),
         file,
         name: file.name,
         size: file.size,

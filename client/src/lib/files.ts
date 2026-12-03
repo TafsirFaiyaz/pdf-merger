@@ -58,6 +58,13 @@ export function stripPdfExtension(name: string): string {
   return name.replace(/\.pdf$/i, '');
 }
 
+export function createKey(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 export function downloadBlob(url: string, filename: string): void {
   const anchor = document.createElement('a');
   anchor.href = url;

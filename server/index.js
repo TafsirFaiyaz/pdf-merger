@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import app, { ensureDirectories } from './app.js';
 import {
   CLEANUP_INTERVAL_MS,

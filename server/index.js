@@ -3,6 +3,7 @@ import app, { ensureDirectories } from './app.js';
 import {
   CLEANUP_INTERVAL_MS,
   CONVERTED_DIR,
+  HOST,
   PORT,
   UPLOADS_DIR,
   UPLOAD_TTL_MS,
@@ -21,14 +22,20 @@ if (staleUploads + staleConversions > 0) {
   console.log(`Cleaned up ${staleUploads + staleConversions} stale file(s).`);
 }
 
-const server = app.listen(PORT, () => {
+const isDesktop = process.env.PDF_MERGER_DESKTOP === '1';
+const server = app.listen(PORT, HOST, () => {
   const conversion = getWordConversionInfo();
-  console.log('');
-  console.log('  PDF Merger is running');
-  console.log(`  Local:      http://localhost:${PORT}`);
-  console.log(`  Word engine: ${conversion.available ? conversion.label : 'unavailable'}`);
-  console.log('  Press Ctrl+C to stop');
-  console.log('');
+  const displayHost = HOST === '0.0.0.0' ? 'localhost' : HOST;
+  if (isDesktop) {
+    console.log(`[desktop] PDF Merger server listening on http://${displayHost}:${PORT} (${conversion.available ? conversion.label : 'unavailable'})`);
+  } else {
+    console.log('');
+    console.log('  PDF Merger is running');
+    console.log(`  Local:      http://${displayHost}:${PORT}`);
+    console.log(`  Word engine: ${conversion.available ? conversion.label : 'unavailable'}`);
+    console.log('  Press Ctrl+C to stop');
+    console.log('');
+  }
 });
 
 const cleanupTimer = setInterval(async () => {
